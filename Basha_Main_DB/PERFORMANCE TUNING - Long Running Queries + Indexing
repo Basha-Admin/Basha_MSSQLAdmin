@@ -1,0 +1,46 @@
+In daily monitoring we can check any long running queries to the servers:
+
+SELECT 
+  r.session_id,
+  r.status,
+  r.wait_type,
+  r.cpu_time,
+  r.total_elapsed_time / 1000 AS Elapsed_Seconds,
+  s.login_name,
+  t.text AS QueryText
+FROM sys.dm_exec_requests r
+JOIN sys.dm_exec_sessions s ON r.session_id = s.session_id
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.session_id > 50
+ORDER BY r.total_elapsed_time DESC;
+GO
+
+Blocking Identify to the running queries:
+
+SELECT 
+  r.session_id AS Blocked_Session,
+  r.blocking_session_id AS Blocking_Session,
+  r.wait_type,
+  r.wait_time / 1000 AS Wait_Seconds,
+  s.login_name AS Blocked_User,
+  s2.login_name AS Blocking_User,
+  t.text AS Blocked_Query,
+  t2.text AS Blocking_Query
+FROM sys.dm_exec_requests r
+JOIN sys.dm_exec_sessions s ON r.session_id = s.session_id
+JOIN sys.dm_exec_sessions s2 ON r.blocking_session_id = s2.session_id
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+CROSS APPLY sys.dm_exec_sql_text(s2.most_recent_sql_handle) t2
+WHERE r.blocking_session_id <> 0;
+GO  
+  
+Index Creation, if customers required:
+
+CREATE NONCLUSTERED INDEX IX_Sales_CustomerID
+ON Sales (CustomerID);
+GO
+
+CREATE NONCLUSTERED INDEX IX_Sales_Date
+ON Sales (SaleDate);
+GO
+
