@@ -1,0 +1,18 @@
+Create Users:
+
+CREATE USER Basha_Read FOR LOGIN Basha_Read;
+CREATE USER Basha_Write FOR LOGIN Basha_Write;
+CREATE USER Basha_Admin FOR LOGIN Basha_Admin;
+GO
+
+Login Users:
+
+CREATE LOGIN Basha_Read WITH PASSWORD = 'Read@123';
+CREATE LOGIN Basha_Write WITH PASSWORD = 'Write@123';
+CREATE LOGIN Basha_Admin WITH PASSWORD = 'Admin@123';
+GO
+
+Admin Role:
+
+GRANT CONTROL ON DATABASE::Basha_Main_DB TO Admin_Role;
+GO
