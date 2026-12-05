@@ -1,10 +1,12 @@
-# 🗄️ Basha_Main_DB - MSSQL DBA Admin Project
+# 🗄️ Basha_MSSQLAdmin - MSSQL DBA Admin Project
 
 > Aspiring SQL DBA | Installation, Configuration, Backup, Security, Performance Tuning, HA-DR & Troubleshooting
 
-Hi! Nenu **Basha**. SQL DBA avvalani ee Project chestunnanu.
-Real-time DBA Tasks ni Practice cheyyataniki ee Repo create chesanu.
+Hi! Nenu **Basha Dudekula**. MS SQL Server DBA with 4.3 Years Experience.
+Real-time DBA Tasks ni Practice cheyyataniki & Showcase cheyyataniki ee Repo create chesanu.
 Interview ki & Real Job ki Ready avvalani ee Project.
+
+**🔗 GitHub:** https://github.com/Basha-Admin/Basha_MSSQLAdmin
 
 ---
 
@@ -31,14 +33,16 @@ Interview ki & Real Job ki Ready avvalani ee Project.
 | `06-HA-DR-Monitoring.sql` | Always On, Replication, Mirroring, Monitoring | ✅ Done |
 | `07-Jobs-Maintenance-Alerts.sql` | SQL Agent Jobs, Index Maintenance, Alerts | ✅ Done |
 | `08-Troubleshooting-Deadlock-Blocking.sql` | Blocking, Deadlock, Wait Stats, Slow Query | ✅ Done |
+| `09-Next-To-Learn-Roadmap.sql` | Always On Practical, Ola Hallengren, PowerShell | 🔥 Next |
 
 ---
 
 ## 🛠️ Tools Used
-- SQL Server 2019 / 2022
+- SQL Server 2016 / 2019 / 2022
 - SSMS (SQL Server Management Studio)
+- T-SQL, PowerShell
 - GitHub
-- Windows Server
+- Windows Server 2016 / 2019 / 2022
 
 ---
 
@@ -60,12 +64,8 @@ Interview ki & Real Job ki Ready avvalani ee Project.
 
 ```sql
 -- Example: Check SQL Version
-SELECT @@VERSION;
-
-📈 Next To Learn
-Always On Availability Groups - Practical
-PowerShell for DBA Automation
-
-Author: Basha
-Goal: SQL DBA Job
-Status: Learning & Building Daily 
+SELECT @@VERSION;📈 Next To Learn
+Always On Availability Groups - PracticalOla Hallengren Maintenance SolutionPowerShell for DBA AutomationAuthor: Basha Dudekula
+Experience: 4.4 Years as MS SQL DBA | Insurance Domain - Production Support (100+ Instances)
+Goal: Senior SQL DBA
+Status: Learning & Building Daily 🔥
